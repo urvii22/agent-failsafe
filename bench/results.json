@@ -1,0 +1,242 @@
+[
+ {
+  "scenario": "none",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 14.1
+ },
+ {
+  "scenario": "none",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 13.4
+ },
+ {
+  "scenario": "none",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 22.4
+ },
+ {
+  "scenario": "lose_request",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 412.1
+ },
+ {
+  "scenario": "lose_request",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 412.6
+ },
+ {
+  "scenario": "lose_request",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 415.1
+ },
+ {
+  "scenario": "lose_response",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 33,
+  "clean": 0,
+  "half_finished": 17,
+  "duplicates": 33,
+  "median_ms": 396.0
+ },
+ {
+  "scenario": "lose_response",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 20,
+  "median_ms": 411.5
+ },
+ {
+  "scenario": "lose_response",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 430.3
+ },
+ {
+  "scenario": "error_after",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 27,
+  "clean": 0,
+  "half_finished": 23,
+  "duplicates": 27,
+  "median_ms": 117.1
+ },
+ {
+  "scenario": "error_after",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 16,
+  "median_ms": 122.5
+ },
+ {
+  "scenario": "error_after",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 154.1
+ },
+ {
+  "scenario": "crash_before_call",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 13,
+  "clean": 0,
+  "half_finished": 37,
+  "duplicates": 0,
+  "median_ms": 1103.4
+ },
+ {
+  "scenario": "crash_before_call",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 1168.9
+ },
+ {
+  "scenario": "crash_before_call",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 1717.8
+ },
+ {
+  "scenario": "crash_after_call",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 11,
+  "clean": 0,
+  "half_finished": 39,
+  "duplicates": 0,
+  "median_ms": 1059.1
+ },
+ {
+  "scenario": "crash_after_call",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 11,
+  "median_ms": 931.2
+ },
+ {
+  "scenario": "crash_after_call",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 1695.6
+ },
+ {
+  "scenario": "refuse",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 0,
+  "clean": 14,
+  "half_finished": 36,
+  "duplicates": 0,
+  "median_ms": 65.8
+ },
+ {
+  "scenario": "refuse",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 0,
+  "clean": 14,
+  "half_finished": 36,
+  "duplicates": 0,
+  "median_ms": 63.1
+ },
+ {
+  "scenario": "refuse",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 0,
+  "clean": 50,
+  "half_finished": 0,
+  "duplicates": 0,
+  "median_ms": 107.9
+ },
+ {
+  "scenario": "duplicate_delivery",
+  "mode": "naive",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 32,
+  "median_ms": 79.5
+ },
+ {
+  "scenario": "duplicate_delivery",
+  "mode": "keys",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 15,
+  "median_ms": 82.4
+ },
+ {
+  "scenario": "duplicate_delivery",
+  "mode": "engine",
+  "tasks": 50,
+  "complete": 50,
+  "clean": 0,
+  "half_finished": 0,
+  "duplicates": 15,
+  "median_ms": 132.9
+ }
+]

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Failsafe</title>
+<style>
+  :root { --bg:#f6f7f5; --panel:#fff; --ink:#1c2420; --dim:#5d6a63; --line:#d9dfda; --ok:#1d7a4c; --wait:#9a6200; --bad:#b3372b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141917; --panel:#1c2320; --ink:#e6ebe8; --dim:#98a59e; --line:#303a35; --ok:#5fc490; --wait:#e0a94a; --bad:#ee8074; } }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+  header { padding:20px 24px; border-bottom:1px solid var(--line) } h1 { font-size:20px; margin:0 } header p { margin:2px 0 0; color:var(--dim) }
+  main { display:grid; grid-template-columns:minmax(220px,300px) 1fr; gap:24px; padding:24px; max-width:1100px }
+  @media (max-width:700px) { main { grid-template-columns:1fr; padding:16px } }
+  button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:6px 12px; cursor:pointer }
+  button:focus-visible { outline:2px solid var(--ok); outline-offset:2px }
+  #runs button { display:block; width:100%; text-align:left; margin-bottom:8px; overflow-wrap:anywhere } #runs [aria-current=true] { border-color:var(--ink) }
+  .s { font-size:14px; color:var(--dim) } .done,.completed { color:var(--ok) } .awaiting_approval,.executing,.running,.undoing,.pending,.approved { color:var(--wait) }
+  .failed,.unknown,.needs_attention,.rejected { color:var(--bad) }
+  .step { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:10px }
+  .row { display:flex; flex-wrap:wrap; gap:8px 12px; align-items:center; justify-content:space-between }
+  code { font-size:13px; color:var(--dim); overflow-wrap:anywhere } h2 { font-size:18px; margin:0 } h3 { font-size:15px; margin:24px 0 8px }
+  ol { list-style:none; margin:0; padding:0; font-size:14px } li { padding:4px 0; border-top:1px solid var(--line) }
+</style>
+<header><h1>Agent Failsafe</h1><p>What your agents did, and what is waiting for you.</p></header>
+<main><nav id="runs" aria-label="Runs"></nav><section id="detail" aria-live="polite"></section></main>
+<script>
+let current = location.hash.slice(1), seen = "";
+const words = s => s.replaceAll("_", " ");
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+const get = async p => { const r = await fetch(p); if (!r.ok) throw Error(r.status); return r.json(); };
+async function post(path) {
+  const go = () => fetch(path, { method: "POST", headers: { "X-Admin-Token": sessionStorage.token || "" } });
+  let r = await go();
+  if (r.status === 401) { sessionStorage.token = prompt("Admin token") || ""; r = await go(); }
+  if (!r.ok) alert("That did not work: " + (await r.json()).detail);
+  refresh();
+}
+const btn = (label, path) => el("button", { textContent: label, onclick: () => post(path) });
+async function refresh() {
+  try {
+    const runs = await get("/runs");
+    if (!current && runs.length) current = runs[0].id;
+    const run = current ? await get("/runs/" + current) : null;
+    const now = JSON.stringify([current, runs, run]);
+    if (now === seen) return;
+    seen = now;
+    document.getElementById("runs").replaceChildren(...(runs.length ? runs.map(r => {
+      const b = el("button", { onclick: () => { current = location.hash = r.id; refresh(); } }, r.goal, el("div", { className: "s " + r.status, textContent: words(r.status) }));
+      b.setAttribute("aria-current", r.id === current); return b;
+    }) : [el("p", { className: "s", textContent: "No runs yet. Run python demo.py to make one." })]));
+    if (!run) return;
+    const head = el("div", { className: "row" }, el("h2", { textContent: run.goal }));
+    if (["running", "completed", "needs_attention"].includes(run.status)) head.append(btn("Undo run", `/runs/${run.id}/undo`));
+    document.getElementById("detail").replaceChildren(head, el("p", { className: "s " + run.status, textContent: words(run.status) }),
+      ...run.actions.map(a => {
+        const card = el("div", { className: "step" }, el("div", { className: "row" }, el("strong", { textContent: a.step }), el("span", { className: "s " + a.status, textContent: words(a.status) })),
+          el("code", { textContent: a.tool + " " + JSON.stringify(a.args) }));
+        if (a.error) card.append(el("div", { className: "s failed", textContent: a.error }));
+        if (a.status === "awaiting_approval") card.append(el("div", { className: "row", style: "justify-content:flex-start;margin-top:10px" }, btn("Approve", `/actions/${a.id}/approve`), btn("Reject and undo run", `/actions/${a.id}/reject`)));
+        return card;
+      }), el("h3", { textContent: "Timeline" }), el("ol", {}, ...run.events.map(e => el("li", { textContent: `${new Date(e.at).toLocaleTimeString()}  ${e.step || "run"}: ${words(e.kind)}` }))));
+  } catch (e) { console.error(e); }
+}
+refresh(); setInterval(refresh, 1500);
+</script>
+</html>
